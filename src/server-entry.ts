@@ -2,6 +2,7 @@ import {
 	createStartHandler,
 	defaultStreamHandler,
 } from "@tanstack/react-start/server";
+import { monitorWorker } from "./monitoring/worker";
 
 // Custom Cloudflare Worker entry: serve the Satisfactory-Calculator map tiles
 // from our own origin (SC blocks hotlinking by Referer, and browsers block the
@@ -15,7 +16,7 @@ const TILE_PREFIX = "/sc-tiles/";
 const SC_TILE_BASE =
 	"https://static.satisfactory-calculator.com/imgMap/gameLayer/Stable/";
 
-export default {
+const handler = {
 	async fetch(request: Request, ...rest: unknown[]): Promise<Response> {
 		const { pathname } = new URL(request.url);
 		if (pathname.startsWith(TILE_PREFIX)) {
@@ -35,3 +36,8 @@ export default {
 		return startFetch(request, ...rest);
 	},
 };
+
+export default monitorWorker(
+	(request) => handler.fetch(request),
+	import.meta.env.VITE_SENTRY_DSN,
+);

@@ -1,11 +1,11 @@
 import { useClerk, useUser } from "@clerk/react";
 import { useEffect, useState } from "react";
-
 import { AuthButton } from "@/integrations/clerk/AuthButton";
 import { AuthError } from "@/integrations/clerk/AuthError";
 import { AuthField } from "@/integrations/clerk/AuthField";
 import { clerkErrorMessage } from "@/integrations/clerk/core";
 import { UsernameHint } from "@/integrations/clerk/UsernameHint";
+import { ReportProblem } from "@/monitoring/ReportProblem";
 
 type PasswordField = "current" | "new";
 
@@ -210,7 +210,8 @@ export function AccountPanel() {
 				<p className="font-display text-sm font-bold uppercase text-[var(--text-primary)]">
 					Session
 				</p>
-				<div className="mt-3">
+				<div className="mt-3 flex flex-wrap items-start gap-3">
+					<ReportProblem />
 					<AuthButton type="button" variant="ghost" onClick={() => signOut()}>
 						Sign out
 					</AuthButton>
