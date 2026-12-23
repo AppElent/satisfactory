@@ -38,7 +38,12 @@
     "generate-data": "node scripts/generate-data.ts",
     "vendor-nodes": "node scripts/vendor-resource-nodes.ts",
     "vendor-icons": "node scripts/vendor-icons.ts",
-    "verify": "pnpm check && node scripts/check-project.mjs --strict && pnpm typecheck && pnpm test"
+    "verify": "pnpm env:check && node scripts/test-environments.mjs && pnpm check && node scripts/check-project.mjs --strict && pnpm typecheck && pnpm test",
+    "env:check": "node scripts/env.mjs check",
+    "env:plan": "node scripts/env.mjs plan",
+    "env:apply": "node scripts/env.mjs apply",
+    "env:generate": "node scripts/env.mjs generate",
+    "env:exec": "node scripts/env.mjs exec"
   },
   "dependencies": {
     "@clerk/react": "^6.20.1",

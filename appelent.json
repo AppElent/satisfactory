@@ -1,10 +1,15 @@
 {
   "schemaVersion": 1,
+  "envManifest": "env.manifest.ts",
   "workspace": {
     "backend": {
-      "mode": "none"
+      "mode": "none",
+      "project": "eric-jansen:satisfactory"
     },
     "install": true,
+    "outputs": {
+      "rootEnv": ".env.local"
+    },
     "ports": {
       "web": 3000
     }
