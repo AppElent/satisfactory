@@ -1,4 +1,5 @@
-import { ConvexError } from "convex/values";
+import { ConvexError, type Infer, v } from "convex/values";
+import type { AccountErrorCode } from "../../src/lib/accountMessages";
 import type { Doc, Id, TableNames } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 
@@ -64,10 +65,22 @@ export async function summarize(ctx: QueryCtx, subject: string) {
 	return found ? { contract: 1, lastActiveAt: null, counts } : null;
 }
 
+export const deletionBlockerResult = v.union(
+	v.null(),
+	v.object({
+		code: v.literal("manyOwnedGames" satisfies AccountErrorCode),
+		params: v.object({ limit: v.number() }),
+	}),
+	v.object({
+		code: v.literal("sharedGameOwner" satisfies AccountErrorCode),
+		params: v.object({}),
+	}),
+);
+
 export async function blocker(
 	ctx: QueryCtx,
 	subject: string,
-): Promise<{ code: string; params: Record<string, number> } | null> {
+): Promise<Infer<typeof deletionBlockerResult>> {
 	// Keep the entire ownership preflight and each deletion batch in one transaction.
 	// Bound the read even for maximum-sized game documents.
 	const owned = await registry(ctx, subject).games.take(11);
@@ -79,7 +92,7 @@ export async function blocker(
 			.withIndex("by_game", (q) => q.eq("gameId", game._id))
 			.take(2);
 		if (
-			members.length > 1 ||
+			members.length !== 1 ||
 			members.some((m) => m.userId !== subject || m.role !== "owner")
 		)
 			return { code: "sharedGameOwner", params: {} };
@@ -92,7 +105,7 @@ function readStep(cursor: string | null, tables: TableNames[]) {
 	try {
 		parsed = JSON.parse(cursor);
 	} catch {
-		throw new ConvexError({ code: "invalidCursor" });
+		throw new ConvexError({ code: "invalidCursor" satisfies AccountErrorCode });
 	}
 	if (
 		!Array.isArray(parsed) ||
@@ -102,7 +115,7 @@ function readStep(cursor: string | null, tables: TableNames[]) {
 		parsed[0] >= tables.length ||
 		(parsed[1] !== null && typeof parsed[1] !== "string")
 	) {
-		throw new ConvexError({ code: "invalidCursor" });
+		throw new ConvexError({ code: "invalidCursor" satisfies AccountErrorCode });
 	}
 	return { index: Number(parsed[0]), after: parsed[1] as string | null };
 }
@@ -149,7 +162,7 @@ export async function exportData(
 		try {
 			step = JSON.parse(cursor);
 		} catch {
-			throw new ConvexError({ code: "invalidCursor" });
+			throw new ConvexError({ code: "invalidCursor" satisfies AccountErrorCode });
 		}
 		if (
 			!step ||
@@ -166,11 +179,11 @@ export async function exportData(
 			!("resume" in step) ||
 			(step.resume !== null && typeof step.resume !== "string")
 		)
-			throw new ConvexError({ code: "invalidCursor" });
+			throw new ConvexError({ code: "invalidCursor" satisfies AccountErrorCode });
 		const id = ctx.db.normalizeId("games", step.game);
 		const game = id ? await ctx.db.get(id) : null;
 		if (!game || game.ownerId !== subject)
-			throw new ConvexError({ code: "invalidCursor" });
+			throw new ConvexError({ code: "invalidCursor" satisfies AccountErrorCode });
 		const key = children[step.child];
 		const page = await inGame(ctx, game._id, key).paginate({
 			cursor: step.after,
