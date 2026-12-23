@@ -1,26 +1,16 @@
-import {
-	AuthCard,
-	SignInForm,
-	shouldShowTestLogin,
-	TestLoginButton,
-	useAuthConfig,
-} from "@appelent/auth";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { env } from "#/env";
+import { SignIn } from "@clerk/react";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/sign-in")({
+	ssr: false,
 	head: () => ({ meta: [{ title: "Sign in — Satisfactory Planner" }] }),
 	component: SignInPage,
 });
 
 function SignInPage() {
-	const router = useRouter();
-	const config = useAuthConfig();
-	const onSuccess = () => router.navigate({ to: config.paths.afterAuth });
 	return (
-		<AuthCard title="Sign in" classNames={{ root: "min-h-[70vh]" }}>
-			<SignInForm onSuccess={onSuccess} />
-			{shouldShowTestLogin(env) && <TestLoginButton onSuccess={onSuccess} />}
-		</AuthCard>
+		<div className="flex min-h-[70vh] items-center justify-center p-4">
+			<SignIn routing="hash" fallbackRedirectUrl="/" />
+		</div>
 	);
 }

@@ -41,8 +41,7 @@
     "verify": "pnpm check && pnpm typecheck && pnpm test"
   },
   "dependencies": {
-    "@appelent/auth": "^0.1.0",
-    "@clerk/clerk-react": "^5.61.3",
+    "@clerk/react": "^6.20.1",
     "@cloudflare/vite-plugin": "^1.72.3",
     "@convex-dev/react-query": "0.1.0",
     "@radix-ui/react-checkbox": "^1.4.6",
