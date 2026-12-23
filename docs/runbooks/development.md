@@ -14,3 +14,5 @@ Use Node 22.15 or newer and the pnpm version pinned in [package.json](../../pack
 4. Run `pnpm verify` for Biome, strict project checks, TypeScript and Vitest, then `pnpm build` for the Worker bundle. Check the installed toolkit with `node scripts/sync-devtools.mjs --check`.
 
 `pnpm build:development` checks that the bundle targets `satisfactory-dev` and has no custom routes. It does not publish. If the check fails, inspect the Vite environment and generated Worker name before retrying.
+
+After route changes, commit the `src/routeTree.gen.ts` emitted by the production build. If the standalone route generator differs, run `pnpm build` last and review its output.

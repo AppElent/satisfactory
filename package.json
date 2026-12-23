@@ -32,7 +32,7 @@
     "format": "biome format",
     "lint": "biome lint",
     "lint:fix": "biome check --write",
-    "check": "biome check",
+    "check": "biome check && node docs/standards/convex/check-convex-api.mjs",
     "cf-typegen": "wrangler types",
     "deploy:dev": "pnpm exec convex dev --once && pnpm run build:development && wrangler deploy --env dev --name satisfactory-dev",
     "generate-data": "node scripts/generate-data.ts",
