@@ -65,16 +65,12 @@ pnpm check
 ```
 
 
-## Deploy to Cloudflare Workers
+## Cloudflare Workers
 
-This project uses the Cloudflare Vite plugin (configured in `vite.config.ts`) and `wrangler.jsonc`:
-
-1. Authenticate: `pnpm exec wrangler login`
-2. Deploy: `pnpm run deploy` (aliases `deploy:prod`: `convex deploy && vite build && wrangler deploy`)
-
-For production env vars, run `wrangler secret put MY_VAR` for each secret listed in `.env.example`. Public (non-secret) vars go in `wrangler.jsonc` under `vars`.
-
-KV, D1, R2, and Durable Object bindings are configured in `wrangler.jsonc` — see https://developers.cloudflare.com/workers/wrangler/configuration/.
+Run `pnpm build:development` to build and check the satisfactory-dev Worker without deploying.
+It requires a dev build with no custom routes. `pnpm deploy:dev` syncs the dev
+Convex backend, builds and checks the Worker, then publishes it to workers.dev.
+PR previews run through GitHub Actions. The package has no local production deploy command.
 
 
 ## Setting up Clerk

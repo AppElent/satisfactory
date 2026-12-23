@@ -22,8 +22,7 @@ pnpm run lint:fix            # biome check --write
 pnpm run generate-routes     # tsr generate — regenerates src/routeTree.gen.ts
 pnpm run generate-data       # regenerate src/data/generated/*.json from vendored source data
 pnpm run cf-typegen          # wrangler types -> worker-configuration.d.ts
-pnpm run deploy:dev          # convex dev --once, build:development, wrangler deploy --env dev
-pnpm run deploy              # deploy:prod: convex deploy && vite build && wrangler deploy
+pnpm run build:development   # Build and verify the satisfactory-dev Worker without deploying
 ```
 
 `routeTree.gen.ts` is committed. There are two ways to produce it (`tsr generate` vs the Vite plugin during `vite build`) and they can disagree — **commit the build-produced version**, not the standalone `tsr generate` output, if the two diverge.
