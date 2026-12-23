@@ -32,9 +32,9 @@ describe("production reporting", () => {
 			"satisfactory.appelent.nl.invalid",
 			"satisfactory-dev.appelent.workers.dev",
 		]) {
-			expect(
-				productionHost("https://" + host + "/satisfactory.appelent.nl"),
-			).toBe(false);
+			expect(productionHost(`https://${host}/satisfactory.appelent.nl`)).toBe(
+				false,
+			);
 		}
 		expect(
 			productionHost("https://satisfactory.appelent.nl/?return=localhost"),
@@ -98,6 +98,36 @@ describe("production reporting", () => {
 		expect(clean.tags).toEqual({ app: "satisfactory-web" });
 		expect(options("web-server").initialScope.tags.app).toBe(
 			"satisfactory-web-server",
+		);
+	});
+	it("never keeps private page paths in inline frames", () => {
+		const event: Event = {
+			exception: {
+				values: [
+					{
+						stacktrace: {
+							frames: [
+								{
+									filename:
+										"https://satisfactory.appelent.nl/share/diagram/private",
+									abs_path: "/invite/private.js",
+								},
+								{
+									filename:
+										"https://satisfactory.appelent.nl/share/private?query",
+									abs_path:
+										"https://satisfactory.appelent.nl/assets/chunk-A.js?page=private",
+								},
+							],
+						},
+					},
+				],
+			},
+		};
+		const clean = options("web").beforeSend(event);
+		expect(JSON.stringify(clean)).not.toContain("private");
+		expect(clean.exception?.values?.[0].stacktrace?.frames?.[1].abs_path).toBe(
+			"https://satisfactory.appelent.nl/assets/chunk-A.js",
 		);
 	});
 	it("redacts feedback before delivery without processing other events twice", () => {
