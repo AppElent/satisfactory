@@ -42,9 +42,8 @@ pnpm check
 ## Cloudflare Workers
 
 Run `pnpm build:development` to build and check the satisfactory-dev Worker without deploying.
-It requires a dev build with no custom routes. `pnpm deploy:dev` syncs the dev
-Convex backend, builds and checks the Worker, then publishes it to workers.dev.
-PR previews run through GitHub Actions. The package has no local production deploy command.
+Only [GitHub Actions](docs/runbooks/deploy.md) publishes a reviewed main build.
+[Pull request previews](docs/runbooks/previews.md) use separate Workers without custom domains.
 
 
 ## Clerk

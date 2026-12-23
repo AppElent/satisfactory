@@ -34,7 +34,6 @@
     "lint:fix": "biome check --write",
     "check": "biome check && node docs/standards/convex/check-convex-api.mjs",
     "cf-typegen": "wrangler types",
-    "deploy:dev": "pnpm exec convex dev --once && pnpm run build:development && wrangler deploy --env dev --name satisfactory-dev",
     "generate-data": "node scripts/generate-data.ts",
     "vendor-nodes": "node scripts/vendor-resource-nodes.ts",
     "vendor-icons": "node scripts/vendor-icons.ts",
