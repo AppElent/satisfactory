@@ -20,10 +20,10 @@ Production-planning calculator built on a linear-programming solver (`solver/` �
 Factories, games, and transports are persisted in Convex (`convex/schema.ts`, `convex/games.ts`, `convex/transports.ts`, `convex/factories.ts`) and scoped per-game under routes like `g.$gameId.factories.$factoryId.tsx`. `SignInPrompt.tsx` gates factory features behind auth.
 
 ### Auth
-The app owns its Clerk and Convex integration — see `src/routes/sign-in.tsx`, `sign-up.tsx`, `forgot-password.tsx`, `src/integrations/clerk/`, and `src/features/account/AccountPanel.tsx`. `convex/auth.config.ts` reads `CLERK_JWT_ISSUER_DOMAIN` from the Convex deployment env (set via `convex env set`, not committed anywhere).
+The app owns its Clerk and Convex integration — see `src/routes/sign-in.tsx`, `sign-up.tsx`, `forgot-password.tsx`, `src/integrations/clerk/`, and `src/features/account/AccountPanel.tsx`. `convex/auth.config.ts` reads `CLERK_JWT_ISSUER_DOMAIN` from the Convex deployment env.
 
 ### Env validation (`src/env.ts`)
-`@t3-oss/env-core` schema; client vars must be `VITE_`-prefixed (`VITE_CONVEX_URL`, `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_MAP_TILE_URL`). Only `SERVER_URL` is server-side so far.
+`@t3-oss/env-core` schema; client vars must be `VITE_`-prefixed (`VITE_CONVEX_URL`, `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_MAP_TILE_URL`).
 
 ### Cloudflare Worker entry (`src/server-entry.ts`)
 Custom Worker `fetch` handler, **not** the default `@tanstack/react-start/server-entry` — it proxies `/sc-tiles/*` map tile requests to `satisfactory-calculator.com` with a spoofed `Referer` (that site blocks hotlinking/cross-origin image loads otherwise) before delegating everything else to the TanStack SSR handler. `wrangler.jsonc`'s `main` points at this file deliberately; don't "fix" it back to the framework default.
