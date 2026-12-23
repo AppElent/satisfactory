@@ -1,6 +1,12 @@
 {
-  "features": {
-    "baseline": { "version": 5, "steps": [6, 14, 15] },
-    "auth": { "version": 1 }
+  "schemaVersion": 1,
+  "workspace": {
+    "backend": {
+      "mode": "none"
+    },
+    "install": true,
+    "ports": {
+      "web": 3000
+    }
   }
 }

@@ -38,7 +38,7 @@
     "generate-data": "node scripts/generate-data.ts",
     "vendor-nodes": "node scripts/vendor-resource-nodes.ts",
     "vendor-icons": "node scripts/vendor-icons.ts",
-    "verify": "pnpm check && pnpm typecheck && pnpm test"
+    "verify": "pnpm check && node scripts/check-project.mjs --strict && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@clerk/react": "^6.20.1",

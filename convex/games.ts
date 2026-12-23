@@ -2,17 +2,12 @@ import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
+import { requireUserId } from "./lib/auth";
 
 const RANK = { viewer: 0, editor: 1, owner: 2 } as const;
 type Role = keyof typeof RANK;
 
 const inviteRole = v.union(v.literal("editor"), v.literal("viewer"));
-
-async function requireUser(ctx: QueryCtx | MutationCtx): Promise<string> {
-	const identity = await ctx.auth.getUserIdentity();
-	if (!identity) throw new Error("Not authenticated");
-	return identity.subject;
-}
 
 /** Assert the caller is a member of `gameId` with at least `minRole`. */
 export async function requireMember(
@@ -20,7 +15,7 @@ export async function requireMember(
 	gameId: Id<"games">,
 	minRole: Role,
 ): Promise<{ userId: string; role: Role }> {
-	const userId = await requireUser(ctx);
+	const userId = await requireUserId(ctx);
 	const membership = await ctx.db
 		.query("gameMembers")
 		.withIndex("by_game_user", (q) =>
@@ -36,7 +31,7 @@ export async function requireMember(
 export const listMine = query({
 	args: {},
 	handler: async (ctx) => {
-		const userId = await requireUser(ctx);
+		const userId = await requireUserId(ctx);
 		const memberships = await ctx.db
 			.query("gameMembers")
 			.withIndex("by_user", (q) => q.eq("userId", userId))
@@ -63,7 +58,7 @@ export const get = query({
 export const create = mutation({
 	args: { name: v.string(), description: v.optional(v.string()) },
 	handler: async (ctx, args) => {
-		const userId = await requireUser(ctx);
+		const userId = await requireUserId(ctx);
 		const now = Date.now();
 		const gameId = await ctx.db.insert("games", {
 			ownerId: userId,
@@ -224,7 +219,7 @@ export const inviteInfo = query({
 export const acceptInvite = mutation({
 	args: { token: v.string() },
 	handler: async (ctx, { token }) => {
-		const userId = await requireUser(ctx);
+		const userId = await requireUserId(ctx);
 		const invite = await ctx.db
 			.query("gameInvites")
 			.withIndex("by_token", (q) => q.eq("token", token))
