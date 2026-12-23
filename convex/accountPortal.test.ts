@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { convexTest } from "convex-test";
 import { expect, test } from "vitest";
+import { accountMessages } from "../src/lib/accountMessages";
 import { api } from "./_generated/api";
 import schema from "./schema";
 
@@ -116,9 +117,9 @@ test("a shared owner is blocked before any game changes, an editor leaves shared
 		status: "planned",
 		production: empty,
 	});
-	expect((await user.query(portal.deletionBlocker, {}))?.code).toBe(
-		"sharedGameOwner",
-	);
+	const reason = await user.query(portal.deletionBlocker, {});
+	expect(reason).toEqual({ code: "sharedGameOwner", params: {} });
+	expect(reason && accountMessages.serverErrors[reason.code]).toBeTruthy();
 	await expect(
 		user.mutation(portal.deleteAppData, { expectedSubject }),
 	).rejects.toThrow("sharedGameOwner");
@@ -209,4 +210,37 @@ test("owners can export a former editor's contributions and transport endpoints,
 	expect(JSON.stringify(mine)).not.toContain("second-person");
 	expect(JSON.stringify(mine)).not.toContain(fromFactoryId);
 	expect(JSON.stringify(await drain(other))).not.toContain("Editor factory");
+});
+
+test("the ownership limit blocks deletion before any game changes", async () => {
+	const { user } = setup();
+	for (let i = 0; i < 10; i++)
+		await user.mutation(api.games.create, { name: String(i) });
+	expect(await user.query(portal.deletionBlocker, {})).toBeNull();
+	await user.mutation(api.games.create, { name: "One more" });
+	const reason = await user.query(portal.deletionBlocker, {});
+	expect(reason).toEqual({ code: "manyOwnedGames", params: { limit: 10 } });
+	expect(reason && accountMessages.serverErrors[reason.code]).toContain("{limit}");
+	await expect(
+		user.mutation(portal.deleteAppData, { expectedSubject }),
+	).rejects.toThrow("manyOwnedGames");
+	expect(await user.query(api.games.listMine, {})).toHaveLength(11);
+});
+
+test("a missing owner membership does not authorize deletion", async () => {
+	const { t, user } = setup();
+	const gameId = await user.mutation(api.games.create, { name: "Keep" });
+	await t.run(async (ctx) => {
+		const seat = await ctx.db.query("gameMembers").unique();
+		if (!seat) throw new Error("Missing test membership");
+		await ctx.db.delete(seat._id);
+	});
+	expect(await user.query(portal.deletionBlocker, {})).toEqual({
+		code: "sharedGameOwner",
+		params: {},
+	});
+	await expect(
+		user.mutation(portal.deleteAppData, { expectedSubject }),
+	).rejects.toThrow("sharedGameOwner");
+	expect(await t.run((ctx) => ctx.db.get(gameId))).toMatchObject({ name: "Keep" });
 });
