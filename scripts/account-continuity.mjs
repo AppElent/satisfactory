@@ -66,7 +66,20 @@ export function checkContinuity({ before, after, verifiedPairs }) {
 			checked++;
 		}
 	}
-	requireValid(seen.size === mapping.size);
+	requireValid(checked > 0 && seen.size === mapping.size);
+	const codes = new Set();
+	function uniqueCode(row) {
+		requireValid(
+			typeof row.codeAlias === "string" &&
+				/^code_[a-zA-Z0-9]+$/.test(row.codeAlias),
+		);
+		requireValid(!codes.has(row.codeAlias));
+		codes.add(row.codeAlias);
+	}
+	for (const table of tables)
+		for (const row of after[table]) {
+			requireValid(!("token" in row) && !("shareToken" in row));
+		}
 
 	const owners = new Map(after.games.map((game) => [game._id, game.ownerId]));
 	const ownerSeats = new Set();
@@ -87,5 +100,15 @@ export function checkContinuity({ before, after, verifiedPairs }) {
 			requireValid(owners.has(row.gameId) && !("userId" in row));
 	}
 
+	for (const invite of after.gameInvites) {
+		requireValid(["editor", "viewer"].includes(invite.role));
+		uniqueCode(invite);
+	}
+	const factories = index(after.factories);
+	for (const row of after.transports) {
+		for (const endpoint of [row.fromFactoryId, row.toFactoryId]) {
+			requireValid(factories.get(endpoint)?.gameId === row.gameId);
+		}
+	}
 	return { checked, subjects: seen.size };
 }

@@ -49,7 +49,12 @@ identity ownership or successful rollout.
 Provide `before` and `after` objects, each with a row array for every table
 below, including empty arrays. Use the same pseudonyms for both inventories.
 Include each stable `_id`, its subject field, relationship identifiers and
-permissions. Omit content, personal details, invite and sharing codes.
+permissions. Omit content, personal details and real codes. Instead include a stable,
+unique `codeAlias` such as `code_1` for each invite.
+Use the same pseudonym for the same code in both snapshots. The checker
+refuses an empty inventory. Confirm a genuinely empty deployment separately.
+Stop and investigate missing references, including any historical orphan
+rows. Do not delete them to satisfy the check.
 `verifiedPairs` must list exactly one pair per distinct person represented
 in these rows, including unchanged subjects, for example
 `[["user_old1","user_new1"],["user_same","user_same"]]`. Pseudonyms must

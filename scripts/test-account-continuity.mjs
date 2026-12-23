@@ -17,6 +17,12 @@ function fixture() {
 		gameId: "games",
 		createdBy: "deleted-account",
 	});
+
+	Object.assign(before.gameInvites[0], { role: "viewer", codeAlias: "code_1" });
+	Object.assign(before.transports[0], {
+		fromFactoryId: "factories",
+		toFactoryId: "former",
+	});
 	const after = structuredClone(before);
 	for (const [table, field] of Object.entries(ownership)) {
 		for (const row of after[table])
@@ -79,4 +85,28 @@ test("rejects missing tables, lost, duplicate or altered rows and permission cha
 		mutate(data);
 		assert.throws(() => checkContinuity(data));
 	}
+});
+
+test("stops on omissions, missing links and unchecked codes even when both projections agree", () => {
+	for (const mutate of [
+		(rows) => {
+			for (const key of Object.keys(rows)) rows[key] = [];
+		},
+
+		(rows) => delete rows.gameInvites[0].role,
+		(rows) => delete rows.gameInvites[0].codeAlias,
+		(rows) => (rows.transports[0].toFactoryId = "missing"),
+		(rows) => delete rows.transports[0].fromFactoryId,
+	]) {
+		const data = fixture();
+		mutate(data.before);
+		mutate(data.after);
+		assert.throws(() => checkContinuity(data));
+	}
+	const empty = Object.fromEntries(
+		Object.keys(ownership).map((key) => [key, []]),
+	);
+	assert.throws(() =>
+		checkContinuity({ before: empty, after: empty, verifiedPairs: [] }),
+	);
 });

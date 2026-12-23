@@ -49,7 +49,7 @@ Only [GitHub Actions](docs/runbooks/deploy.md) publishes a reviewed main build.
 ## Clerk
 
 The root provider reads `VITE_CLERK_PUBLISHABLE_KEY`. Use the development
-instance locally and configure its Convex token template. Visit `/sign-in`
+instance locally and use its native Convex integration. Visit `/sign-in`
 or `/sign-up` for the Clerk forms. Account settings live at `/account`.
 Wait for Convex authentication before requesting protected data.
 
