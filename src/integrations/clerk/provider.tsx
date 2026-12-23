@@ -14,10 +14,13 @@ export default function AppClerkProvider({
 					logoImage: { filter: "invert(1)" },
 					socialButtonsBlockButton: {
 						color: "var(--auth-fg)",
-						border: "1px solid var(--graphite-400)",
+						border: "1px solid var(--graphite-400) !important",
 					},
 					socialButtonsBlockButtonText: { color: "var(--auth-fg)" },
-					formFieldInput: { border: "1px solid var(--graphite-400)" },
+					formFieldInputShowPasswordButton: { color: "var(--auth-fg)" },
+					formFieldInput: {
+						border: "1px solid var(--graphite-400) !important",
+					},
 				},
 				variables: {
 					colorBackground: "var(--auth-card-bg)",
