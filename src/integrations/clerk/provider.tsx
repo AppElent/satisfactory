@@ -1,5 +1,6 @@
 import { ClerkProvider } from "@clerk/react";
 import { env } from "#/env";
+import { ReportingUser } from "@/monitoring/ReportingUser";
 
 export default function AppClerkProvider({
 	children,
@@ -36,6 +37,7 @@ export default function AppClerkProvider({
 			signInUrl="/sign-in"
 			signUpUrl="/sign-up"
 		>
+			<ReportingUser />
 			{children}
 		</ClerkProvider>
 	);
