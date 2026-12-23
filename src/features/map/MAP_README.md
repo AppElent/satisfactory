@@ -23,6 +23,11 @@ custom Cloudflare Worker entry (`src/server-entry.ts`, wired via
 runs in both dev (Miniflare) and the deployed Worker. Set `VITE_MAP_TILE_URL`
 to override with self-hosted tiles.
 
+Missing terrain tiles use a local reference grid. It marks unavailable
+imagery and has no fixed distance scale. Resource markers and factory pins
+keep their game coordinates. Pan or zoom to reload tiles. The warning clears
+when the last missing tile leaves the layer.
+
 ## Projection
 
 `config.ts` holds the mapping bounds (cm, with SC's border offset), the raster
