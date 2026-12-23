@@ -19,18 +19,20 @@ const WORLD_BOUNDS = L.latLngBounds([-EDGE, 0], [0, EDGE]);
 export default function MapView({ children }: { children?: ReactNode }) {
 	const [missing, setMissing] = useState(false);
 	const handlers = useMemo<L.LeafletEventHandlerFnMap>(() => {
-		// The replacement image also emits tileload. Only unloading that tile
+		// The replacement image also emits tileload. Only removing that tile
 		// removes the gap, for example when panning to working terrain.
 		const failed = new Set<HTMLElement>();
+		function remove({ tile }: L.TileEvent) {
+			if (failed.delete(tile) && failed.size === 0) setMissing(false);
+		}
 		return {
 			tileerror({ tile }) {
 				if (!tile.isConnected) return;
 				failed.add(tile);
 				setMissing(true);
 			},
-			tileunload({ tile }) {
-				if (failed.delete(tile) && failed.size === 0) setMissing(false);
-			},
+			tileunload: remove,
+			tileabort: remove,
 		};
 	}, []);
 	return (
@@ -63,7 +65,7 @@ export default function MapView({ children }: { children?: ReactNode }) {
 			{missing && (
 				<p
 					role="status"
-					className="pointer-events-none absolute inset-x-3 bottom-7 z-[1000] mx-auto w-fit rounded-md border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 text-center text-xs text-[var(--text-primary)] shadow-md"
+					className="pointer-events-none absolute inset-x-3 bottom-7 z-[1000] mx-auto w-fit rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-card)] px-3 py-2 text-center text-xs text-[var(--text-primary)] shadow-md"
 				>
 					Grid shown where terrain is unavailable.
 				</p>
