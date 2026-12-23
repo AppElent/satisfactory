@@ -10,6 +10,15 @@ export default function AppClerkProvider({
 		<ClerkProvider
 			publishableKey={env.VITE_CLERK_PUBLISHABLE_KEY}
 			appearance={{
+				elements: {
+					logoImage: { filter: "invert(1)" },
+					socialButtonsBlockButton: {
+						color: "var(--auth-fg)",
+						border: "1px solid var(--graphite-400)",
+					},
+					socialButtonsBlockButtonText: { color: "var(--auth-fg)" },
+					formFieldInput: { border: "1px solid var(--graphite-400)" },
+				},
 				variables: {
 					colorBackground: "var(--auth-card-bg)",
 					colorForeground: "var(--auth-fg)",
