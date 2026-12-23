@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@clerk/react':
         specifier: ^6.20.1
-        version: 6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@cloudflare/vite-plugin':
         specifier: ^1.72.3
         version: 1.72.3(@types/node@22.20.8)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))(workerd@1.20261216.1)(wrangler@4.176.0(@types/node@22.20.8)(vitest@4.1.12(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))))
       '@convex-dev/react-query':
         specifier: 0.1.0
-        version: 0.1.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(convex@1.52.0(@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))
+        version: 0.1.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(convex@1.52.0(@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))
       '@radix-ui/react-checkbox':
         specifier: ^1.4.6
         version: 1.4.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -76,10 +76,10 @@ importers:
         version: 2.1.1
       convex:
         specifier: ^1.52.0
-        version: 1.52.0(@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 1.52.0(@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       elkjs:
-        specifier: ^0.11.1
-        version: 0.11.1
+        specifier: ^0.12.2
+        version: 0.12.2
       highs:
         specifier: ^1.16.1
         version: 1.16.1
@@ -754,15 +754,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@clerk/mosaic@0.24.0':
-    resolution: {integrity: sha512-j6GsSz0KGptL1LJkLwvzLdjC1Q9cOF/JVdNzUnT6LriuQI4SrZP4Mk4BBkzPgEp9+8uCF3Fkx43uKIaddSQETQ==}
+  '@clerk/mosaic@0.22.0':
+    resolution: {integrity: sha512-KrBxWk6oFQQA44JvrXFekC2+x1l88bs/d1Qcksmy9wLcSFhowGjL+bjYZmqJd5Z1d39u5/sFCUJEi6e9EBSkrQ==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/react@6.22.4':
-    resolution: {integrity: sha512-caqDVHl46syQB+tb0imWa1XHh0Em9MHLFgpoGJyoCjWC6zsxZ/R57RiXGBIpm13bDLmeRXHkVzM5ygl5O86kKQ==}
+  '@clerk/react@6.22.2':
+    resolution: {integrity: sha512-bQeqNp6zeKibBk1B1aalo4l+wEmkYkBQX/3xmEEExvX2M3bM39Fh5Op1A7GKxU+A/eKi/92YxWH95neBsAj/Kg==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
@@ -1225,8 +1225,8 @@ packages:
   '@floating-ui/dom@1.8.1':
     resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
 
-  '@floating-ui/react-dom@2.1.10':
-    resolution: {integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==}
+  '@floating-ui/react-dom@2.1.9':
+    resolution: {integrity: sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -3184,8 +3184,8 @@ packages:
   electron-to-chromium@1.5.513:
     resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
 
-  elkjs@0.11.1:
-    resolution: {integrity: sha512-zxxR9k+rx5ktMwT/FwyLdPCrq7xN6e4VGGHH8hA01vVYKjTFik7nHOxBnAYtrgYUB1RpAiLvA1/U2YraWxyKKg==}
+  elkjs@0.12.2:
+    resolution: {integrity: sha512-YC42gyUwsOeKWB/EVTr1abEnNhDEoz+qeLshCBufNW0qrJPcxk+/s1lih4Sbke4BOgjficJGvJ2D9jL/QTC/ew==}
 
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
@@ -5459,16 +5459,16 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
 
-  '@clerk/mosaic@0.24.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/mosaic@0.22.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/mosaic': 0.24.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.22.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/shared': 4.55.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -5549,10 +5549,10 @@ snapshots:
     optionalDependencies:
       vitest: 4.1.12(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4))
 
-  '@convex-dev/react-query@0.1.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(convex@1.52.0(@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))':
+  '@convex-dev/react-query@0.1.0(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(convex@1.52.0(@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
-      convex: 1.52.0(@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      convex: 1.52.0(@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
 
   '@corvu/utils@0.4.2(solid-js@1.9.21)':
     dependencies:
@@ -5746,7 +5746,7 @@ snapshots:
       '@floating-ui/core': 1.8.1
       '@floating-ui/utils': 0.2.13
 
-  '@floating-ui/react-dom@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/dom': 1.8.1
       react: 19.3.1
@@ -5754,7 +5754,7 @@ snapshots:
 
   '@floating-ui/react@0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.13
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -7387,13 +7387,13 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  convex@1.52.0(@clerk/react@6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  convex@1.52.0(@clerk/react@6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       esbuild: 0.27.0
       prettier: 3.10.3
       ws: 8.23.1
     optionalDependencies:
-      '@clerk/react': 6.22.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/react': 6.22.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     transitivePeerDependencies:
       - bufferutil
@@ -7534,7 +7534,7 @@ snapshots:
 
   electron-to-chromium@1.5.513: {}
 
-  elkjs@0.11.1: {}
+  elkjs@0.12.2: {}
 
   emoji-regex@10.6.0: {}
 
