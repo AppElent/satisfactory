@@ -9,21 +9,6 @@ pnpm install
 pnpm dev
 ```
 
-## Private package access
-
-This app depends on `@appelent/auth` from GitHub Packages. Before `pnpm install`,
-add a GitHub token with `read:packages` to your **user-level** `~/.npmrc`
-(pnpm refuses to expand env vars from the committed, repo-local `.npmrc`):
-
-    //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-
-...with `NODE_AUTH_TOKEN` exported in your shell before installing:
-
-    export NODE_AUTH_TOKEN=ghp_xxx   # never commit this
-
-The committed `.npmrc` only maps the `@appelent` scope to the registry. CI/Cloudflare
-builds must provide the same `NODE_AUTH_TOKEN` secret.
-
 # Building For Production
 
 To build this application for production:

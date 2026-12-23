@@ -9,69 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignUpRouteImport } from './routes/sign-up'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as MapRouteImport } from './routes/map'
-import { Route as LogisticsRouteImport } from './routes/logistics'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as FactoriesRouteImport } from './routes/factories'
-import { Route as CalculatorRouteImport } from './routes/calculator'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as DataRouteRouteImport } from './routes/data/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as DataRouteRouteImport } from './routes/data/route'
+import { Route as FactoriesRouteImport } from './routes/factories'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LogisticsRouteImport } from './routes/logistics'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
 import { Route as DataIndexRouteImport } from './routes/data/index'
-import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as GGameIdRouteImport } from './routes/g.$gameId'
-import { Route as DataSchematicsIndexRouteImport } from './routes/data/schematics.index'
-import { Route as DataRecipesIndexRouteImport } from './routes/data/recipes.index'
-import { Route as DataItemsIndexRouteImport } from './routes/data/items.index'
-import { Route as DataBuildingsIndexRouteImport } from './routes/data/buildings.index'
+import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as DataBuildablesIndexRouteImport } from './routes/data/buildables.index'
-import { Route as GGameIdSettingsRouteImport } from './routes/g.$gameId.settings'
-import { Route as GGameIdMapRouteImport } from './routes/g.$gameId.map'
-import { Route as GGameIdLogisticsRouteImport } from './routes/g.$gameId.logistics'
-import { Route as DataSchematicsSlugRouteImport } from './routes/data/schematics.$slug'
-import { Route as DataRecipesSlugRouteImport } from './routes/data/recipes.$slug'
-import { Route as DataItemsSlugRouteImport } from './routes/data/items.$slug'
-import { Route as DataBuildingsSlugRouteImport } from './routes/data/buildings.$slug'
 import { Route as DataBuildablesSlugRouteImport } from './routes/data/buildables.$slug'
+import { Route as DataBuildingsIndexRouteImport } from './routes/data/buildings.index'
+import { Route as DataBuildingsSlugRouteImport } from './routes/data/buildings.$slug'
+import { Route as DataItemsIndexRouteImport } from './routes/data/items.index'
+import { Route as DataItemsSlugRouteImport } from './routes/data/items.$slug'
+import { Route as DataRecipesIndexRouteImport } from './routes/data/recipes.index'
+import { Route as DataRecipesSlugRouteImport } from './routes/data/recipes.$slug'
+import { Route as DataSchematicsIndexRouteImport } from './routes/data/schematics.index'
+import { Route as DataSchematicsSlugRouteImport } from './routes/data/schematics.$slug'
+import { Route as GGameIdLogisticsRouteImport } from './routes/g.$gameId.logistics'
+import { Route as GGameIdMapRouteImport } from './routes/g.$gameId.map'
+import { Route as GGameIdSettingsRouteImport } from './routes/g.$gameId.settings'
 import { Route as GGameIdFactoriesIndexRouteImport } from './routes/g.$gameId.factories.index'
 import { Route as GGameIdFactoriesFactoryIdRouteImport } from './routes/g.$gameId.factories.$factoryId'
 
-const SignUpRoute = SignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogisticsRoute = LogisticsRouteImport.update({
-  id: '/logistics',
-  path: '/logistics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FactoriesRoute = FactoriesRouteImport.update({
-  id: '/factories',
-  path: '/factories',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalculatorRoute = CalculatorRouteImport.update({
-  id: '/calculator',
-  path: '/calculator',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountRoute = AccountRouteImport.update({
@@ -79,19 +49,44 @@ const AccountRoute = AccountRouteImport.update({
   path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculatorRoute = CalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DataRouteRoute = DataRouteRouteImport.update({
   id: '/data',
   path: '/data',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FactoriesRoute = FactoriesRouteImport.update({
+  id: '/factories',
+  path: '/factories',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GamesIndexRoute = GamesIndexRouteImport.update({
-  id: '/games/',
-  path: '/games/',
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogisticsRoute = LogisticsRouteImport.update({
+  id: '/logistics',
+  path: '/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataIndexRoute = DataIndexRouteImport.update({
@@ -99,29 +94,29 @@ const DataIndexRoute = DataIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const InviteTokenRoute = InviteTokenRouteImport.update({
-  id: '/invite/$token',
-  path: '/invite/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GGameIdRoute = GGameIdRouteImport.update({
   id: '/g/$gameId',
   path: '/g/$gameId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DataSchematicsIndexRoute = DataSchematicsIndexRouteImport.update({
-  id: '/schematics/',
-  path: '/schematics/',
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataBuildablesIndexRoute = DataBuildablesIndexRouteImport.update({
+  id: '/buildables/',
+  path: '/buildables/',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const DataRecipesIndexRoute = DataRecipesIndexRouteImport.update({
-  id: '/recipes/',
-  path: '/recipes/',
-  getParentRoute: () => DataRouteRoute,
-} as any)
-const DataItemsIndexRoute = DataItemsIndexRouteImport.update({
-  id: '/items/',
-  path: '/items/',
+const DataBuildablesSlugRoute = DataBuildablesSlugRouteImport.update({
+  id: '/buildables/$slug',
+  path: '/buildables/$slug',
   getParentRoute: () => DataRouteRoute,
 } as any)
 const DataBuildingsIndexRoute = DataBuildingsIndexRouteImport.update({
@@ -129,34 +124,14 @@ const DataBuildingsIndexRoute = DataBuildingsIndexRouteImport.update({
   path: '/buildings/',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const DataBuildablesIndexRoute = DataBuildablesIndexRouteImport.update({
-  id: '/buildables/',
-  path: '/buildables/',
+const DataBuildingsSlugRoute = DataBuildingsSlugRouteImport.update({
+  id: '/buildings/$slug',
+  path: '/buildings/$slug',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const GGameIdSettingsRoute = GGameIdSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => GGameIdRoute,
-} as any)
-const GGameIdMapRoute = GGameIdMapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => GGameIdRoute,
-} as any)
-const GGameIdLogisticsRoute = GGameIdLogisticsRouteImport.update({
-  id: '/logistics',
-  path: '/logistics',
-  getParentRoute: () => GGameIdRoute,
-} as any)
-const DataSchematicsSlugRoute = DataSchematicsSlugRouteImport.update({
-  id: '/schematics/$slug',
-  path: '/schematics/$slug',
-  getParentRoute: () => DataRouteRoute,
-} as any)
-const DataRecipesSlugRoute = DataRecipesSlugRouteImport.update({
-  id: '/recipes/$slug',
-  path: '/recipes/$slug',
+const DataItemsIndexRoute = DataItemsIndexRouteImport.update({
+  id: '/items/',
+  path: '/items/',
   getParentRoute: () => DataRouteRoute,
 } as any)
 const DataItemsSlugRoute = DataItemsSlugRouteImport.update({
@@ -164,15 +139,40 @@ const DataItemsSlugRoute = DataItemsSlugRouteImport.update({
   path: '/items/$slug',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const DataBuildingsSlugRoute = DataBuildingsSlugRouteImport.update({
-  id: '/buildings/$slug',
-  path: '/buildings/$slug',
+const DataRecipesIndexRoute = DataRecipesIndexRouteImport.update({
+  id: '/recipes/',
+  path: '/recipes/',
   getParentRoute: () => DataRouteRoute,
 } as any)
-const DataBuildablesSlugRoute = DataBuildablesSlugRouteImport.update({
-  id: '/buildables/$slug',
-  path: '/buildables/$slug',
+const DataRecipesSlugRoute = DataRecipesSlugRouteImport.update({
+  id: '/recipes/$slug',
+  path: '/recipes/$slug',
   getParentRoute: () => DataRouteRoute,
+} as any)
+const DataSchematicsIndexRoute = DataSchematicsIndexRouteImport.update({
+  id: '/schematics/',
+  path: '/schematics/',
+  getParentRoute: () => DataRouteRoute,
+} as any)
+const DataSchematicsSlugRoute = DataSchematicsSlugRouteImport.update({
+  id: '/schematics/$slug',
+  path: '/schematics/$slug',
+  getParentRoute: () => DataRouteRoute,
+} as any)
+const GGameIdLogisticsRoute = GGameIdLogisticsRouteImport.update({
+  id: '/logistics',
+  path: '/logistics',
+  getParentRoute: () => GGameIdRoute,
+} as any)
+const GGameIdMapRoute = GGameIdMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => GGameIdRoute,
+} as any)
+const GGameIdSettingsRoute = GGameIdSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => GGameIdRoute,
 } as any)
 const GGameIdFactoriesIndexRoute = GGameIdFactoriesIndexRouteImport.update({
   id: '/factories/',
@@ -392,53 +392,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sign-up': {
-      id: '/sign-up'
-      path: '/sign-up'
-      fullPath: '/sign-up'
-      preLoaderRoute: typeof SignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logistics': {
-      id: '/logistics'
-      path: '/logistics'
-      fullPath: '/logistics'
-      preLoaderRoute: typeof LogisticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/factories': {
-      id: '/factories'
-      path: '/factories'
-      fullPath: '/factories'
-      preLoaderRoute: typeof FactoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calculator': {
-      id: '/calculator'
-      path: '/calculator'
-      fullPath: '/calculator'
-      preLoaderRoute: typeof CalculatorRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account': {
@@ -448,6 +406,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calculator': {
+      id: '/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/data': {
       id: '/data'
       path: '/data'
@@ -455,18 +420,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/factories': {
+      id: '/factories'
+      path: '/factories'
+      fullPath: '/factories'
+      preLoaderRoute: typeof FactoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/games/': {
-      id: '/games/'
-      path: '/games'
-      fullPath: '/games/'
-      preLoaderRoute: typeof GamesIndexRouteImport
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logistics': {
+      id: '/logistics'
+      path: '/logistics'
+      fullPath: '/logistics'
+      preLoaderRoute: typeof LogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data/': {
@@ -476,13 +469,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataIndexRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/invite/$token': {
-      id: '/invite/$token'
-      path: '/invite/$token'
-      fullPath: '/invite/$token'
-      preLoaderRoute: typeof InviteTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/g/$gameId': {
       id: '/g/$gameId'
       path: '/g/$gameId'
@@ -490,25 +476,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GGameIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/data/schematics/': {
-      id: '/data/schematics/'
-      path: '/schematics'
-      fullPath: '/data/schematics/'
-      preLoaderRoute: typeof DataSchematicsIndexRouteImport
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data/buildables/': {
+      id: '/data/buildables/'
+      path: '/buildables'
+      fullPath: '/data/buildables/'
+      preLoaderRoute: typeof DataBuildablesIndexRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/data/recipes/': {
-      id: '/data/recipes/'
-      path: '/recipes'
-      fullPath: '/data/recipes/'
-      preLoaderRoute: typeof DataRecipesIndexRouteImport
-      parentRoute: typeof DataRouteRoute
-    }
-    '/data/items/': {
-      id: '/data/items/'
-      path: '/items'
-      fullPath: '/data/items/'
-      preLoaderRoute: typeof DataItemsIndexRouteImport
+    '/data/buildables/$slug': {
+      id: '/data/buildables/$slug'
+      path: '/buildables/$slug'
+      fullPath: '/data/buildables/$slug'
+      preLoaderRoute: typeof DataBuildablesSlugRouteImport
       parentRoute: typeof DataRouteRoute
     }
     '/data/buildings/': {
@@ -518,46 +511,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataBuildingsIndexRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/data/buildables/': {
-      id: '/data/buildables/'
-      path: '/buildables'
-      fullPath: '/data/buildables/'
-      preLoaderRoute: typeof DataBuildablesIndexRouteImport
+    '/data/buildings/$slug': {
+      id: '/data/buildings/$slug'
+      path: '/buildings/$slug'
+      fullPath: '/data/buildings/$slug'
+      preLoaderRoute: typeof DataBuildingsSlugRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/g/$gameId/settings': {
-      id: '/g/$gameId/settings'
-      path: '/settings'
-      fullPath: '/g/$gameId/settings'
-      preLoaderRoute: typeof GGameIdSettingsRouteImport
-      parentRoute: typeof GGameIdRoute
-    }
-    '/g/$gameId/map': {
-      id: '/g/$gameId/map'
-      path: '/map'
-      fullPath: '/g/$gameId/map'
-      preLoaderRoute: typeof GGameIdMapRouteImport
-      parentRoute: typeof GGameIdRoute
-    }
-    '/g/$gameId/logistics': {
-      id: '/g/$gameId/logistics'
-      path: '/logistics'
-      fullPath: '/g/$gameId/logistics'
-      preLoaderRoute: typeof GGameIdLogisticsRouteImport
-      parentRoute: typeof GGameIdRoute
-    }
-    '/data/schematics/$slug': {
-      id: '/data/schematics/$slug'
-      path: '/schematics/$slug'
-      fullPath: '/data/schematics/$slug'
-      preLoaderRoute: typeof DataSchematicsSlugRouteImport
-      parentRoute: typeof DataRouteRoute
-    }
-    '/data/recipes/$slug': {
-      id: '/data/recipes/$slug'
-      path: '/recipes/$slug'
-      fullPath: '/data/recipes/$slug'
-      preLoaderRoute: typeof DataRecipesSlugRouteImport
+    '/data/items/': {
+      id: '/data/items/'
+      path: '/items'
+      fullPath: '/data/items/'
+      preLoaderRoute: typeof DataItemsIndexRouteImport
       parentRoute: typeof DataRouteRoute
     }
     '/data/items/$slug': {
@@ -567,19 +532,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataItemsSlugRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/data/buildings/$slug': {
-      id: '/data/buildings/$slug'
-      path: '/buildings/$slug'
-      fullPath: '/data/buildings/$slug'
-      preLoaderRoute: typeof DataBuildingsSlugRouteImport
+    '/data/recipes/': {
+      id: '/data/recipes/'
+      path: '/recipes'
+      fullPath: '/data/recipes/'
+      preLoaderRoute: typeof DataRecipesIndexRouteImport
       parentRoute: typeof DataRouteRoute
     }
-    '/data/buildables/$slug': {
-      id: '/data/buildables/$slug'
-      path: '/buildables/$slug'
-      fullPath: '/data/buildables/$slug'
-      preLoaderRoute: typeof DataBuildablesSlugRouteImport
+    '/data/recipes/$slug': {
+      id: '/data/recipes/$slug'
+      path: '/recipes/$slug'
+      fullPath: '/data/recipes/$slug'
+      preLoaderRoute: typeof DataRecipesSlugRouteImport
       parentRoute: typeof DataRouteRoute
+    }
+    '/data/schematics/': {
+      id: '/data/schematics/'
+      path: '/schematics'
+      fullPath: '/data/schematics/'
+      preLoaderRoute: typeof DataSchematicsIndexRouteImport
+      parentRoute: typeof DataRouteRoute
+    }
+    '/data/schematics/$slug': {
+      id: '/data/schematics/$slug'
+      path: '/schematics/$slug'
+      fullPath: '/data/schematics/$slug'
+      preLoaderRoute: typeof DataSchematicsSlugRouteImport
+      parentRoute: typeof DataRouteRoute
+    }
+    '/g/$gameId/logistics': {
+      id: '/g/$gameId/logistics'
+      path: '/logistics'
+      fullPath: '/g/$gameId/logistics'
+      preLoaderRoute: typeof GGameIdLogisticsRouteImport
+      parentRoute: typeof GGameIdRoute
+    }
+    '/g/$gameId/map': {
+      id: '/g/$gameId/map'
+      path: '/map'
+      fullPath: '/g/$gameId/map'
+      preLoaderRoute: typeof GGameIdMapRouteImport
+      parentRoute: typeof GGameIdRoute
+    }
+    '/g/$gameId/settings': {
+      id: '/g/$gameId/settings'
+      path: '/settings'
+      fullPath: '/g/$gameId/settings'
+      preLoaderRoute: typeof GGameIdSettingsRouteImport
+      parentRoute: typeof GGameIdRoute
     }
     '/g/$gameId/factories/': {
       id: '/g/$gameId/factories/'

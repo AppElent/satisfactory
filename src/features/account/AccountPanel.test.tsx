@@ -5,7 +5,7 @@ const update = vi.fn().mockResolvedValue(undefined);
 const updatePassword = vi.fn().mockResolvedValue(undefined);
 const signOut = vi.fn();
 
-vi.mock("@clerk/clerk-react", () => ({
+vi.mock("@clerk/react", () => ({
 	useUser: () => ({
 		isLoaded: true,
 		user: {
