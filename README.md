@@ -9,21 +9,6 @@ pnpm install
 pnpm dev
 ```
 
-## Private package access
-
-This app depends on `@appelent/auth` from GitHub Packages. Before `pnpm install`,
-add a GitHub token with `read:packages` to your **user-level** `~/.npmrc`
-(pnpm refuses to expand env vars from the committed, repo-local `.npmrc`):
-
-    //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-
-...with `NODE_AUTH_TOKEN` exported in your shell before installing:
-
-    export NODE_AUTH_TOKEN=ghp_xxx   # never commit this
-
-The committed `.npmrc` only maps the `@appelent` scope to the registry. CI/Cloudflare
-builds must provide the same `NODE_AUTH_TOKEN` secret.
-
 # Building For Production
 
 To build this application for production:
@@ -73,50 +58,12 @@ Convex backend, builds and checks the Worker, then publishes it to workers.dev.
 PR previews run through GitHub Actions. The package has no local production deploy command.
 
 
-## Setting up Clerk
+## Clerk
 
-1. Sign up at [clerk.com](https://clerk.com) and create an application
-2. Copy the **Publishable Key** from the Clerk dashboard
-3. Set it in your `.env.local`:
-   ```bash
-   VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
-   ```
-4. Visit the demo route at `/demo/clerk` once `pnpm dev` is running
-
-### What's wired up
-
-- **`<ClerkProvider>`** at the app root (`src/integrations/clerk/provider.tsx`) handles auth context for the whole tree
-- **`<SignInButton>` / `<UserButton>`** in the header swap based on auth state
-- **`/demo/clerk`** shows Clerk's prebuilt sign-in UI and a signed-in greeting
-
-### Protecting a route
-
-Wrap any component in `<SignedIn>` / `<SignedOut>`:
-
-```tsx
-import { SignedIn, SignedOut, RedirectToSignIn } from '@clerk/clerk-react'
-
-function ProtectedPage() {
-  return (
-    <>
-      <SignedIn>
-        <YourPageContent />
-      </SignedIn>
-      <SignedOut>
-        <RedirectToSignIn />
-      </SignedOut>
-    </>
-  )
-}
-```
-
-For server-side checks (route loaders, server functions), see the Clerk docs on [`auth()`](https://clerk.com/docs/references/backend/auth).
-
-### Production checklist
-
-- Replace the test keys with **production keys** from a dedicated production Clerk instance
-- Configure your production domain under **Domains** in the Clerk dashboard
-- Set up social providers (Google, GitHub, etc.) under **User & Authentication → Social Connections**
+The root provider reads `VITE_CLERK_PUBLISHABLE_KEY`. Use the development
+instance locally and configure its Convex token template. Visit `/sign-in`
+or `/sign-up` for the Clerk forms. Account settings live at `/account`.
+Wait for Convex authentication before requesting protected data.
 
 
 ## Setting up Convex

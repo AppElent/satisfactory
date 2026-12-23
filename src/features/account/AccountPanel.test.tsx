@@ -4,11 +4,13 @@ import { describe, expect, it, vi } from "vitest";
 const update = vi.fn().mockResolvedValue(undefined);
 const updatePassword = vi.fn().mockResolvedValue(undefined);
 const signOut = vi.fn();
+let passwordEnabled = false;
 
-vi.mock("@clerk/clerk-react", () => ({
+vi.mock("@clerk/react", () => ({
 	useUser: () => ({
 		isLoaded: true,
 		user: {
+			passwordEnabled,
 			firstName: "Ada",
 			lastName: "Lovelace",
 			primaryEmailAddress: { emailAddress: "ada@example.com" },
@@ -42,6 +44,34 @@ describe("AccountPanel", () => {
 				lastName: "Lovelace",
 			}),
 		);
+	});
+
+	it("does not ask passwordless users for a current password", () => {
+		render(<AccountPanel />);
+		expect(screen.queryByLabelText("Current password")).not.toBeInTheDocument();
+		expect(screen.getByText(/signs in without a password/)).toBeInTheDocument();
+	});
+
+	it("ends other sessions when changing the password", async () => {
+		passwordEnabled = true;
+		try {
+			render(<AccountPanel />);
+			fireEvent.change(screen.getByLabelText("Current password"), {
+				target: { value: "old" },
+			});
+			fireEvent.change(screen.getByLabelText("New password"), {
+				target: { value: "replacement" },
+			});
+			fireEvent.click(screen.getByText("Change password"));
+			await screen.findByRole("status");
+			expect(updatePassword).toHaveBeenCalledWith({
+				currentPassword: "old",
+				newPassword: "replacement",
+				signOutOfOtherSessions: true,
+			});
+		} finally {
+			passwordEnabled = false;
+		}
 	});
 
 	it("signs out", () => {

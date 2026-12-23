@@ -44,12 +44,13 @@
   --sidebar-ring: var(--focus-ring);
 }
 
-/* @appelent/auth token bridge — dark-only, mapped to FICSIT */
+/* Account colors — dark-only, mapped to FICSIT */
 .dark {
   --auth-bg: var(--graphite-950);
   --auth-card-bg: var(--surface-card);
   --auth-field-bg: var(--bg-inset);
   --auth-border: var(--border-default);
+  --auth-hover-bg: var(--bg-inset);
   --auth-fg: var(--text-primary);
   --auth-muted: var(--text-secondary);
   --auth-accent: var(--accent);
@@ -201,4 +202,14 @@ pre code {
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Clerk's default black focus shadow disappears against graphite. */
+.cl-card :is(input, button, a):focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 2px;
+}
+
+.cl-card input:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--red-400) !important;
 }
