@@ -1,0 +1,144 @@
+/// <reference types="vite/client" />
+import { convexTest } from "convex-test";
+import { expect, test } from "vitest";
+import { api } from "./_generated/api";
+import schema from "./schema";
+
+const modules = import.meta.glob("./**/*.ts");
+const portal = api.accountPortal;
+const subject = "owner-example";
+const expectedSubject = subject;
+const empty = {
+	source: "manual" as const,
+	inputs: [],
+	outputs: [],
+	machines: [],
+};
+function setup() {
+	const t = convexTest(schema, modules);
+	return {
+		t,
+		user: t.withIdentity({ subject }),
+		other: t.withIdentity({ subject: "second-person" }),
+	};
+}
+
+test("portal access needs a session and a never-used account creates no records", async () => {
+	const { t, user } = setup();
+	await expect(t.query(portal.summary, {})).rejects.toThrow(
+		"Not authenticated",
+	);
+	expect(await user.query(portal.summary, {})).toBeNull();
+	expect(await user.query(portal.exportPage, { cursor: null })).toEqual({
+		contract: 1,
+		app: "satisfactory",
+		tables: {},
+		next: null,
+	});
+	expect(await user.query(portal.deletionBlocker, {})).toBeNull();
+	expect(
+		await user.mutation(portal.deleteAppData, { expectedSubject }),
+	).toEqual({ done: true });
+	expect(await user.query(portal.summary, {})).toBeNull();
+	await expect(
+		user.query(portal.exportPage, { cursor: "[-1,null]" }),
+	).rejects.toThrow("Invalid export cursor");
+});
+
+test("export paginates without identities or tokens and deleting a solo game spares other accounts", async () => {
+	const { user, other } = setup();
+	const gameId = await user.mutation(api.games.create, { name: "Own" });
+	const token = await user.mutation(api.games.createInvite, {
+		gameId,
+		role: "viewer",
+	});
+	await other.mutation(api.games.create, { name: "Other game" });
+	for (let i = 0; i < 5; i++)
+		await user.mutation(api.factories.create, {
+			gameId,
+			name: `Factory ${i}`,
+			status: "planned",
+			production: empty,
+		});
+	expect((await user.query(portal.summary, {}))?.counts).toContainEqual({
+		key: "factories",
+		count: 2,
+		more: true,
+	});
+	const rows: Record<string, unknown[]> = {};
+	let cursor: string | null = null;
+	for (let i = 0; i < 20; i++) {
+		const page: {
+			app: string;
+			tables: Record<string, unknown[]>;
+			next: string | null;
+		} = await user.query(portal.exportPage, { cursor });
+		expect(page.app).toBe("satisfactory");
+		expect(JSON.stringify(page.tables)).not.toMatch(
+			/Other game|createdBy|owner-example|_id|gameId|token/,
+		);
+		expect(JSON.stringify(page.tables)).not.toContain(token);
+		for (const [table, docs] of Object.entries(page.tables)) {
+			rows[table] ??= [];
+			rows[table].push(...docs);
+		}
+		cursor = page.next;
+		if (cursor === null) break;
+	}
+	expect(cursor).toBeNull();
+	expect(rows.factories).toHaveLength(5);
+	expect(rows.games).toHaveLength(1);
+	await expect(
+		other.mutation(portal.deleteAppData, { expectedSubject }),
+	).rejects.toThrow("Account changed");
+	expect(
+		await user.mutation(portal.deleteAppData, { expectedSubject }),
+	).toEqual({ done: false });
+	expect(await other.query(api.games.inviteInfo, { token })).toBeNull();
+	let done = false;
+	for (let i = 0; i < 20 && !done; i++)
+		({ done } = await user.mutation(portal.deleteAppData, { expectedSubject }));
+	expect(done).toBe(true);
+	expect(await user.query(portal.summary, {})).toBeNull();
+	expect(await other.query(api.games.listMine, {})).toHaveLength(1);
+});
+
+test("a shared owner is blocked before any game changes, an editor leaves shared content intact", async () => {
+	const { user, other } = setup();
+	await user.mutation(api.games.create, { name: "Solo" });
+	const gameId = await user.mutation(api.games.create, { name: "Shared" });
+	const token = await user.mutation(api.games.createInvite, {
+		gameId,
+		role: "editor",
+	});
+	await other.mutation(api.games.acceptInvite, { token });
+	const id = await other.mutation(api.factories.create, {
+		gameId,
+		name: "Shared project",
+		status: "planned",
+		production: empty,
+	});
+	expect((await user.query(portal.deletionBlocker, {}))?.code).toBe(
+		"sharedGameOwner",
+	);
+	await expect(
+		user.mutation(portal.deleteAppData, { expectedSubject }),
+	).rejects.toThrow("sharedGameOwner");
+	expect(await user.query(api.games.listMine, {})).toHaveLength(2);
+	for (let i = 0; i < 5; i++)
+		if (
+			(
+				await other.mutation(portal.deleteAppData, {
+					expectedSubject: "second-person",
+				})
+			).done
+		)
+			break;
+	expect(await other.query(portal.summary, {})).toBeNull();
+	expect(await other.query(api.factories.get, { id })).toBeNull();
+	expect(await user.query(api.factories.get, { id })).toMatchObject({
+		name: "Shared project",
+		createdBy: "deleted-account",
+	});
+	expect(await user.query(portal.deletionBlocker, {})).toBeNull();
+});

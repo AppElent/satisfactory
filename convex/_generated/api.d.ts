@@ -8,8 +8,10 @@
  * @module
  */
 
+import type * as accountPortal from "../accountPortal.js";
 import type * as factories from "../factories.js";
 import type * as games from "../games.js";
+import type * as lib_account from "../lib/account.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as migrations from "../migrations.js";
 import type * as transports from "../transports.js";
@@ -21,8 +23,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  accountPortal: typeof accountPortal;
   factories: typeof factories;
   games: typeof games;
+  "lib/account": typeof lib_account;
   "lib/auth": typeof lib_auth;
   migrations: typeof migrations;
   transports: typeof transports;

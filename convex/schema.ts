@@ -32,7 +32,7 @@ export default defineSchema({
 		description: v.optional(v.string()),
 		createdAt: v.number(),
 		updatedAt: v.number(),
-	}),
+	}).index("by_owner", ["ownerId"]),
 
 	gameMembers: defineTable({
 		gameId: v.id("games"),
@@ -51,6 +51,7 @@ export default defineSchema({
 		createdBy: v.string(),
 		createdAt: v.number(),
 	})
+		.index("by_creator", ["createdBy"])
 		.index("by_token", ["token"])
 		.index("by_game", ["gameId"]),
 
@@ -72,6 +73,7 @@ export default defineSchema({
 		createdAt: v.number(),
 		updatedAt: v.number(),
 	})
+		.index("by_creator", ["createdBy"])
 		.index("by_game", ["gameId"]),
 
 	transports: defineTable({
@@ -92,5 +94,6 @@ export default defineSchema({
 		createdAt: v.number(),
 		updatedAt: v.number(),
 	})
+		.index("by_creator", ["createdBy"])
 		.index("by_game", ["gameId"]),
 });
