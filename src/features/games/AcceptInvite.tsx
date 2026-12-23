@@ -43,9 +43,11 @@ function Accept() {
 }
 
 export default function AcceptInvite() {
+	const { token } = useParams({ from: "/invite/$token" });
 	return (
 		<main className="page-wrap px-4 py-12">
 			<SessionGate
+				key={token}
 				signedOut={
 					<div className="text-center">
 						<p className="text-sm text-[var(--text-muted)]">

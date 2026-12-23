@@ -3,6 +3,7 @@ import {
 	Link,
 	Outlet,
 	useParams,
+	useRouterState,
 } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { useEffect } from "react";
@@ -42,8 +43,14 @@ function GameGuard() {
 }
 
 function GameLayout() {
+	// The requested URL may change before the old, failing outlet unmounts.
+	// Reset recovery with the router’s committed match instead.
+	const pathname = useRouterState({
+		select: (state) => state.matches.at(-1)?.pathname,
+	});
 	return (
 		<SessionGate
+			key={pathname}
 			signedOut={
 				<main className="page-wrap px-4 py-10 text-center">
 					<p className="text-sm text-[var(--text-muted)]">
