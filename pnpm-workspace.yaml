@@ -1,11 +1,12 @@
-allowBuilds:
-  # bundler native compiles needed by the Vite/Tailwind toolchain
-  esbuild: true
-  # Cloudflare Workers local runtime (wrangler dev / miniflare) and its
-  # native image dependency
-  workerd: true
-  sharp: true
-  # telemetry-notice postinstall only, not a build - default-deny
-  '@clerk/shared': false
+# Wait three days before trusting new releases.
+minimumReleaseAge: 4320
 
-minimumReleaseAge: 4320 # 3 days - blocks the worm/account-takeover window
+allowBuilds:
+  esbuild: true # Bundler binary for Vite.
+  workerd: true # Local Cloudflare runtime.
+  sharp: true # Native image processing for the Workers tooling.
+  "@clerk/shared": false # Telemetry notice only.
+
+# Use the same store paths on macOS, Windows and CI.
+virtualStoreDirMaxLength: 60
+verifyDepsBeforeRun: install
