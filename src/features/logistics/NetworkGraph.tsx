@@ -39,12 +39,21 @@ export default function NetworkGraph({
 		const linked = transports.filter(
 			(t) => ids.has(t.fromFactoryId) && ids.has(t.toFactoryId),
 		);
+		// Leave room for the item, throughput and transport mode between nodes.
+		const labels = linked.map(
+			(t) =>
+				`${getItem(t.item)?.name ?? t.item} · ${formatNumber(t.rate)}/min · ${t.mode}`,
+		);
+		const gap = labels.reduce(
+			(width, label) => Math.max(width, 7 * label.length + 36),
+			90,
+		);
 		const elkGraph = {
 			id: "root",
 			layoutOptions: {
 				"elk.algorithm": "layered",
 				"elk.direction": "RIGHT",
-				"elk.layered.spacing.nodeNodeBetweenLayers": "90",
+				"elk.layered.spacing.nodeNodeBetweenLayers": String(gap),
 				"elk.spacing.nodeNode": "40",
 			},
 			children: factories.map((f) => ({
@@ -94,11 +103,11 @@ export default function NetworkGraph({
 				}),
 			);
 			setEdges(
-				linked.map((t) => ({
+				linked.map((t, index) => ({
 					id: t._id,
 					source: t.fromFactoryId,
 					target: t.toFactoryId,
-					label: `${getItem(t.item)?.name ?? t.item} · ${formatNumber(t.rate)}/min · ${t.mode}`,
+					label: labels[index],
 					labelStyle: { fontSize: 11, fill: "var(--text-secondary)" },
 				})),
 			);
