@@ -1,15 +1,20 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery } from "convex/react";
 import { useEffect, useState } from "react";
+import { useActiveGame } from "#/features/games/ActiveGame";
 import { api } from "#convex/_generated/api";
 import type { Id } from "#convex/_generated/dataModel";
 import { useGameId } from "./useGameId";
 
 export default function GameSettings() {
 	const gameId = useGameId();
+	const { select } = useActiveGame();
 	const game = useQuery(api.games.get, gameId ? { gameId } : "skip");
 	const members = useQuery(api.games.members, gameId ? { gameId } : "skip");
-	const invites = useQuery(api.games.listInvites, gameId ? { gameId } : "skip");
+	const invites = useQuery(
+		api.games.listInvites,
+		gameId && game?.role === "owner" ? { gameId } : "skip",
+	);
 	const createInvite = useMutation(api.games.createInvite);
 	const revokeInvite = useMutation(api.games.revokeInvite);
 	const removeMember = useMutation(api.games.removeMember);
@@ -146,7 +151,7 @@ export default function GameSettings() {
 								if (!confirm(`Delete "${game.name}" and all its factories?`))
 									return;
 								await removeGame({ gameId });
-								localStorage.removeItem("activeGameId");
+								select(null);
 								navigate({ to: "/games" });
 							}}
 							className="rounded-lg px-3 py-2 text-sm text-red-500"

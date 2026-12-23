@@ -1,11 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-	Authenticated,
-	Unauthenticated,
-	useMutation,
-	useQuery,
-} from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
+import { SessionGate } from "#/integrations/clerk/SessionGate";
 import { api } from "#convex/_generated/api";
 
 function GamesList() {
@@ -17,7 +13,7 @@ function GamesList() {
 	const newGame = async () => {
 		if (!name.trim()) return;
 		const gameId = await create({ name: name.trim() });
-		localStorage.setItem("activeGameId", gameId);
+
 		navigate({ to: "/g/$gameId/factories", params: { gameId } });
 	};
 
@@ -58,7 +54,6 @@ function GamesList() {
 							key={g._id}
 							to="/g/$gameId/factories"
 							params={{ gameId: g._id }}
-							onClick={() => localStorage.setItem("activeGameId", g._id)}
 							className="flex flex-col gap-1 rounded-xl border border-[var(--border-default)] bg-[var(--bg-inset)] p-4 hover:border-[var(--text-primary)]"
 						>
 							<span className="font-semibold text-[var(--text-primary)]">
@@ -78,24 +73,25 @@ function GamesList() {
 export default function GamesPage() {
 	return (
 		<main className="page-wrap px-4 py-8">
-			<Unauthenticated>
-				<div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-inset)] p-8 text-center">
-					<p className="text-sm text-[var(--text-muted)]">
-						Sign in to create and manage games.
-					</p>
-					<div className="mt-4">
-						<Link
-							to="/sign-in"
-							className="rounded-lg bg-[var(--orange-500)] px-4 py-2 text-sm font-medium text-[var(--text-on-accent)]"
-						>
-							Sign in
-						</Link>
+			<SessionGate
+				signedOut={
+					<div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-inset)] p-8 text-center">
+						<p className="text-sm text-[var(--text-muted)]">
+							Sign in to create and manage games.
+						</p>
+						<div className="mt-4">
+							<Link
+								to="/sign-in"
+								className="rounded-lg bg-[var(--orange-500)] px-4 py-2 text-sm font-medium text-[var(--text-on-accent)]"
+							>
+								Sign in
+							</Link>
+						</div>
 					</div>
-				</div>
-			</Unauthenticated>
-			<Authenticated>
+				}
+			>
 				<GamesList />
-			</Authenticated>
+			</SessionGate>
 		</main>
 	);
 }

@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { useEffect } from "react";
+import { ActiveGameProvider } from "#/features/games/ActiveGame";
 import AppShell from "../components/shell/AppShell";
 import ToastProvider from "../components/Toast";
 import ClerkProvider from "../integrations/clerk/provider";
@@ -56,7 +57,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<ClerkProvider>
 					<ConvexProvider>
 						<ToastProvider>
-							<AppShell>{children}</AppShell>
+							<ActiveGameProvider>
+								<AppShell>{children}</AppShell>
+							</ActiveGameProvider>
 						</ToastProvider>
 						<TanStackDevtools
 							config={{ position: "bottom-right" }}

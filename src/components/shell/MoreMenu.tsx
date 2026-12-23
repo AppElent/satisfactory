@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Dialog, DialogContent, DialogTitle } from "#/components/ui/dialog";
 import { Icon } from "#/components/ui/icon";
+import { useActiveGame } from "#/features/games/ActiveGame";
 import GameSwitcher from "#/features/games/GameSwitcher";
 import { cn } from "#/lib/utils";
 import { phoneOverflowNavItems, resolveHref } from "./nav-model";
@@ -12,10 +13,7 @@ export default function MoreMenu({
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }) {
-	const activeGameId =
-		typeof localStorage !== "undefined"
-			? localStorage.getItem("activeGameId")
-			: null;
+	const { id: activeGameId } = useActiveGame();
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
