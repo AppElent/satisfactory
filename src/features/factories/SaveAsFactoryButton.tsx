@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useToast } from "#/components/Toast";
 import { getItem } from "#/data";
 import type { ProblemSpec, Solution } from "#/features/calculator/solver";
+import { useActiveGame } from "#/features/games/ActiveGame";
 import { api } from "#convex/_generated/api";
 import type { Id } from "#convex/_generated/dataModel";
 import { encodeSnapshot } from "./snapshot";
@@ -32,11 +33,8 @@ function SaveButton({
 	const games = useQuery(api.games.listMine);
 	const [selectedGameId, setSelectedGameId] = useState<Id<"games"> | "">("");
 
-	const activeGameId =
-		selectedGameId ||
-		(typeof localStorage !== "undefined"
-			? ((localStorage.getItem("activeGameId") as Id<"games"> | null) ?? "")
-			: "");
+	const { id: lastGameId } = useActiveGame();
+	const activeGameId = selectedGameId || lastGameId;
 
 	const gameId = (
 		games?.some((g) => g._id === activeGameId)

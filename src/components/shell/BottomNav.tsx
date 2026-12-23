@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { Icon } from "#/components/ui/icon";
+import { useActiveGame } from "#/features/games/ActiveGame";
 import { cn } from "#/lib/utils";
 import MoreMenu from "./MoreMenu";
 import {
@@ -13,10 +14,7 @@ import { isItemActive } from "./Sidebar";
 export default function BottomNav() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const [moreOpen, setMoreOpen] = useState(false);
-	const activeGameId =
-		typeof localStorage !== "undefined"
-			? localStorage.getItem("activeGameId")
-			: null;
+	const { id: activeGameId } = useActiveGame();
 
 	const overflowActive = phoneOverflowNavItems().some((item) =>
 		isItemActive(item.id, pathname),

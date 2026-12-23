@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Icon } from "#/components/ui/icon";
 import { Progress } from "#/components/ui/progress";
+import { useActiveGame } from "#/features/games/ActiveGame";
 import GameSwitcher from "#/features/games/GameSwitcher";
 import { cn } from "#/lib/utils";
 import { NAV_GROUPS, type NavItem, resolveHref } from "./nav-model";
@@ -47,10 +48,7 @@ export default function Sidebar({
 	className?: string;
 }) {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
-	const activeGameId =
-		typeof localStorage !== "undefined"
-			? localStorage.getItem("activeGameId")
-			: null;
+	const { id: activeGameId } = useActiveGame();
 	const rail = variant === "rail";
 
 	return (
