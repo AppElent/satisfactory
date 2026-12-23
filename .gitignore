@@ -25,3 +25,9 @@ docs/.generated
 
 # playwright mcp artifacts
 .playwright-mcp/
+
+# Generated local environment files and sync state
+.dev.vars
+.dev.vars.*
+.appelent/env-state.json
+.appelent/env.lock/

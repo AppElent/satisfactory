@@ -1,21 +1,10 @@
-Welcome to your new TanStack Start app! 
+# Satisfactory Planner
 
-# Getting Started
+## Development
 
-To run this application:
-
-```bash
-pnpm install
-pnpm dev
-```
-
-# Building For Production
-
-To build this application for production:
-
-```bash
-pnpm build
-```
+Use the pinned pnpm version and run `pnpm install --frozen-lockfile`.
+Follow [development](docs/runbooks/development.md) and [environment setup](docs/runbooks/environments.md)
+before starting the web app with `pnpm dev`. Run `pnpm verify` and `pnpm build` before opening a PR.
 
 ## Testing
 
@@ -66,12 +55,6 @@ or `/sign-up` for the Clerk forms. Account settings live at `/account`.
 Wait for Convex authentication before requesting protected data.
 
 
-## Setting up Convex
-
-- Set the `VITE_CONVEX_URL` and `CONVEX_DEPLOYMENT` environment variables in your `.env.local`. (Or run `pnpm exec convex init` to set them automatically.)
-- Run `pnpm exec convex dev` to start the Convex server.
-- Server-side, the Convex deployment needs `CLERK_JWT_ISSUER_DOMAIN` set (`pnpm exec convex env set CLERK_JWT_ISSUER_DOMAIN <value>`), matching the Clerk JWT template named `convex`.
-
 ## Shadcn
 
 Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
@@ -79,25 +62,6 @@ Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
 ```bash
 pnpm dlx shadcn@latest add button
 ```
-
-
-## T3Env
-
-- You can use T3Env to add type safety to your environment variables.
-- Add Environment variables to the `src/env.mjs` file.
-- Use the environment variables in your code.
-
-### Usage
-
-```ts
-import { env } from "#/env";
-
-console.log(env.VITE_APP_TITLE);
-```
-
-
-
-
 
 
 ## Routing
