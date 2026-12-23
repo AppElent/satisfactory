@@ -2,9 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "satisfactory",
   "compatibility_date": "2025-09-02",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "main": "./src/server-entry.ts",
   "env": {
-    "dev": { "name": "satisfactory-dev", "workers_dev": true, }
+    "dev": {
+      "name": "satisfactory-dev",
+      "workers_dev": true,
+      "routes": []
+    },
+    "pr": {
+      "name": "satisfactory-pr",
+      "workers_dev": true,
+      "routes": []
+    }
   }
 }
