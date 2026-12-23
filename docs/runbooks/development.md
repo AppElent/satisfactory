@@ -6,7 +6,7 @@ version: 2.0.0
 
 # Local development
 
-Use Node 22.15 or newer and the pnpm version pinned in [package.json](../../package.json).
+Use Node 22.22.2 or newer in the 22.x line and the pnpm version pinned in [package.json](../../package.json).
 
 1. Run `pnpm install --frozen-lockfile`. No private package registry is required.
 2. Use development settings for `VITE_CONVEX_URL` and `VITE_CLERK_PUBLISHABLE_KEY` from the same environment. The Convex issuer must match Clerk. Keep credentials server-side. Never copy environment files from another checkout.
