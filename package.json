@@ -39,7 +39,8 @@
     "deploy:prod": "pnpm exec convex deploy && pnpm run build && wrangler deploy",
     "generate-data": "node scripts/generate-data.ts",
     "vendor-nodes": "node scripts/vendor-resource-nodes.ts",
-    "vendor-icons": "node scripts/vendor-icons.ts"
+    "vendor-icons": "node scripts/vendor-icons.ts",
+    "verify": "pnpm check && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@appelent/auth": "^0.1.0",
