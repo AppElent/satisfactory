@@ -25,9 +25,7 @@ function setup() {
 
 test("portal access needs a session and a never-used account creates no records", async () => {
 	const { t, user } = setup();
-	await expect(t.query(portal.summary, {})).rejects.toThrow(
-		"Not authenticated",
-	);
+	await expect(t.query(portal.summary, {})).rejects.toThrow("signInRequired");
 	expect(await user.query(portal.summary, {})).toBeNull();
 	expect(await user.query(portal.exportPage, { cursor: null })).toEqual({
 		contract: 1,
@@ -42,7 +40,7 @@ test("portal access needs a session and a never-used account creates no records"
 	expect(await user.query(portal.summary, {})).toBeNull();
 	await expect(
 		user.query(portal.exportPage, { cursor: "[-1,null]" }),
-	).rejects.toThrow("Invalid export cursor");
+	).rejects.toThrow("invalidCursor");
 });
 
 test("export paginates without identities or tokens and deleting a solo game spares other accounts", async () => {
@@ -90,7 +88,7 @@ test("export paginates without identities or tokens and deleting a solo game spa
 	expect(rows.games).toHaveLength(1);
 	await expect(
 		other.mutation(portal.deleteAppData, { expectedSubject }),
-	).rejects.toThrow("Account changed");
+	).rejects.toThrow("accountChanged");
 	expect(
 		await user.mutation(portal.deleteAppData, { expectedSubject }),
 	).toEqual({ done: false });
@@ -141,4 +139,74 @@ test("a shared owner is blocked before any game changes, an editor leaves shared
 		createdBy: "deleted-account",
 	});
 	expect(await user.query(portal.deletionBlocker, {})).toBeNull();
+});
+
+test("owners can export a former editor's contributions and transport endpoints, while former editors cannot", async () => {
+	const { user, other } = setup();
+	const gameId = await user.mutation(api.games.create, { name: "Single" });
+	const token = await user.mutation(api.games.createInvite, {
+		gameId,
+		role: "editor",
+	});
+	await other.mutation(api.games.acceptInvite, { token });
+	const fromFactoryId = await other.mutation(api.factories.create, {
+		gameId,
+		name: "Editor factory",
+		status: "planned",
+		production: empty,
+	});
+	const toFactoryId = await user.mutation(api.factories.create, {
+		gameId,
+		name: "My factory",
+		status: "planned",
+		production: empty,
+	});
+	await other.mutation(api.transports.create, {
+		gameId,
+		fromFactoryId,
+		toFactoryId,
+		item: "iron",
+		rate: 10,
+		mode: "belt",
+	});
+	await user.mutation(api.games.removeMember, {
+		gameId,
+		userId: "second-person",
+	});
+	const first = await user.query(portal.exportPage, { cursor: null });
+	await expect(
+		other.query(portal.exportPage, { cursor: first.next }),
+	).rejects.toThrow("invalidCursor");
+	expect((await user.query(portal.summary, {}))?.counts).toContainEqual({
+		key: "factories",
+		count: 2,
+		more: true,
+	});
+	const drain = async (caller: typeof user) => {
+		const rows: Record<string, Record<string, unknown>[]> = {};
+		let cursor: string | null = null;
+		for (let i = 0; i < 20; i++) {
+			const page: { tables: typeof rows; next: string | null } =
+				await caller.query(portal.exportPage, { cursor });
+			for (const [key, docs] of Object.entries(page.tables)) {
+				rows[key] ??= [];
+				rows[key].push(...docs);
+			}
+			cursor = page.next;
+			if (!cursor) break;
+		}
+		return rows;
+	};
+	const mine = await drain(user);
+	expect(mine.factories).toHaveLength(2);
+	expect(mine.transports).toHaveLength(1);
+	expect(mine.transports[0]).toMatchObject({
+		fromFactoryRef: mine.factories[0].ref,
+		toFactoryRef: mine.factories[1].ref,
+		gameRef: mine.games[0].ref,
+	});
+	expect(mine.factories[0].ref).toMatch(/^[a-f0-9]{64}$/);
+	expect(JSON.stringify(mine)).not.toContain("second-person");
+	expect(JSON.stringify(mine)).not.toContain(fromFactoryId);
+	expect(JSON.stringify(await drain(other))).not.toContain("Editor factory");
 });
