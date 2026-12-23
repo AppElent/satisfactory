@@ -9,7 +9,7 @@ Local-first: drive the change through the Claude Preview browser tools against t
 
 ## Auth
 
-The sign-in screen's "▶ Dev: log in as test user" button comes from `@appelent/auth`'s `TestLoginButton` and appears only when `VITE_CLERK_PUBLISHABLE_KEY` is a `pk_test_...` key **and** `VITE_TEST_USER_EMAIL`/`VITE_TEST_USER_PASSWORD` are set in `.env.local`. If it's missing, check those vars before concluding the app can't be tested logged-in.
+Use the regular sign-in form with a Clerk development account. Never put test credentials in client variables.
 
 ## Route → module map
 
