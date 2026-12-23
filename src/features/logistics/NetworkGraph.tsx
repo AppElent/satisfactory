@@ -99,7 +99,7 @@ export default function NetworkGraph({
 					source: t.fromFactoryId,
 					target: t.toFactoryId,
 					label: `${getItem(t.item)?.name ?? t.item} · ${formatNumber(t.rate)}/min · ${t.mode}`,
-					labelStyle: { fontSize: 10, fill: "var(--text-muted)" },
+					labelStyle: { fontSize: 11, fill: "var(--text-secondary)" },
 				})),
 			);
 		});
