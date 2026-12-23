@@ -1,8 +1,9 @@
-import { mutation } from "./_generated/server";
+import { internalMutation } from "./_generated/server";
 
+// Retire this module once all deployments confirm the game migration and legacy field cleanup.
 /** Strip the legacy userId field from all factories and transports.
  *  Needed when tightening the schema after the initial gameId migration. */
-export const stripLegacyUserId = mutation({
+export const stripLegacyUserId = internalMutation({
 	args: {},
 	handler: async (ctx) => {
 		const factories = await ctx.db.query("factories").collect();
@@ -28,7 +29,7 @@ export const stripLegacyUserId = mutation({
 
 /** One-shot: move every pre-games factory/transport into a default game per
  *  owner. Idempotent — all rows now have gameId after the initial migration. */
-export const migrateToGames = mutation({
+export const migrateToGames = internalMutation({
 	args: {},
 	handler: async (_ctx) => {
 		// Migration already ran; all rows have gameId and createdBy.
