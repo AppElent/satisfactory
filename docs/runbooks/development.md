@@ -16,3 +16,7 @@ Use Node 22.22.2 or newer in the 22.x line and the pnpm version pinned in [packa
 `pnpm build:development` checks that the bundle targets `satisfactory-dev` and has no custom routes. It does not publish. If the check fails, inspect the Vite environment and generated Worker name before retrying.
 
 After route changes, commit the `src/routeTree.gen.ts` emitted by the production build. If the standalone route generator differs, run `pnpm build` last and review its output.
+
+## Dependency updates
+
+Dependabot checks npm packages weekly after a seven-day cooldown, and GitHub Actions monthly. Review peer groups together. Keep major updates in separate PRs with the `upgrade-dependencies` skill and run `pnpm verify` and `pnpm build` on a frozen install. See [dependency updates](../standards/dependency-updates.md) for label rules and security updates.
