@@ -1,0 +1,9 @@
+/* React Flow follows the dark document theme. Keep edges visible on graphite. */
+.react-flow {
+	--xy-background-color: var(--bg-base);
+	--xy-edge-stroke: var(--text-secondary);
+	--xy-edge-stroke-selected: var(--orange-400);
+	--xy-edge-stroke-width: 1.5;
+	--xy-edge-label-background-color: var(--bg-base);
+	--xy-edge-label-color: var(--text-secondary);
+}
