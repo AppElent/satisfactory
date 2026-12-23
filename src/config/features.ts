@@ -10,11 +10,7 @@ import {
 export type FeatureStatus = "live" | "beta" | "planned";
 
 export type FeatureId =
-	| "data"
-	| "calculator"
-	| "factories"
-	| "map"
-	| "logistics";
+	"data" | "calculator" | "factories" | "map" | "logistics";
 
 export interface Feature {
 	id: FeatureId;

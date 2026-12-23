@@ -2,13 +2,7 @@ import { listRecipes, listSchematics } from "#/data";
 import type { Recipe, Schematic } from "#/data/schema";
 
 export type BuiltInAlternatePresetId =
-	| "none"
-	| "all"
-	| "tier-4"
-	| "tier-6"
-	| "tier-8"
-	| "mam"
-	| "tier-8-mam";
+	"none" | "all" | "tier-4" | "tier-6" | "tier-8" | "mam" | "tier-8-mam";
 
 export interface AlternatePreset {
 	id: string;
