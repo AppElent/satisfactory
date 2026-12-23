@@ -1,0 +1,43 @@
+# TEMPORARY (APP-2080): regenerate pnpm-lock.yaml with GitHub Packages auth,
+# which the local machine lacks. Removed again before the PR is merged.
+name: Temp lockfile refresh
+
+on:
+  push:
+    branches: [deps-upgrade]
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configure GitHub Packages auth
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm update
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm outdated || true
+      - run: pnpm run check
+        continue-on-error: true
+      - run: pnpm run typecheck
+        continue-on-error: true
+      - run: pnpm test
+        continue-on-error: true
+      - run: pnpm run build
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lockfile
+          path: |
+            package.json
+            pnpm-lock.yaml
