@@ -100,7 +100,7 @@
     "convex-test": "^0.0.76",
     "jsdom": "^31.3.0",
     "typescript": "~6.0.3",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2",
     "workbox-build": "^7.4.1",
     "wrangler": "^4.176.0"
